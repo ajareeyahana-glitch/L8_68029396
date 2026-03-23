@@ -1,0 +1,102 @@
+{% extends 'base.html' %}
+
+{% block title %}แบบฟอร์ม - ICT12367 SPU{% endblock %}
+
+{% block content %}
+<!-- Hero Banner -->
+<div class="hero-banner">
+    <div class="text-center">
+        <h1 class="display-5 fw-bold">
+            <i class="bi bi-journal-text me-2"></i>แบบฟอร์มบันทึกข้อมูล
+        </h1>
+        <p class="lead mt-3">กรุณากรอกข้อมูลให้ครบถ้วนและถูกต้อง</p>
+    </div>
+</div>
+
+<!-- Form Section -->
+<div class="container mt-5 mb-5">
+    <div class="row justify-content-center">
+        <div class="col-md-7 col-lg-6">
+            <div class="card shadow-lg border-0">
+                <div class="form-header">
+                    <h5 class="mb-0">
+                        <i class="bi bi-clipboard-data me-2"></i>แบบฟอร์มรับบันทึกข้อมูลประชากร
+                    </h5>
+                </div>
+                <div class="card-body p-5">
+                    <form method="post">
+                        {% csrf_token %}
+                        <div class="mb-4">
+                            <label for="name" class="form-label fw-bold">
+                                <i class="bi bi-person me-2 text-primary"></i>ชื่อประชากร
+                            </label>
+                            <div class="input-group">
+                                <span class="input-group-text bg-light">
+                                    <i class="bi bi-person-fill text-muted"></i>
+                                </span>
+                                <input type="text" class="form-control form-control-lg" id="name" name="name" placeholder="กรุณากรอกชื่อ-นามสกุล">
+                            </div>
+                        </div>
+                        <div class="mb-4">
+                            <label for="id_number" class="form-label fw-bold">
+                                <i class="bi bi-calendar me-2 text-success"></i>อายุ
+                            </label>
+                            <div class="input-group">
+                                <span class="input-group-text bg-light">
+                                    <i class="bi bi-calendar-fill text-muted"></i>
+                                </span>
+                                <input type="number" class="form-control form-control-lg" id="id_number" name="id_number" placeholder="กรอกข้อมูลตามความเป็นจริง">
+                                <span class="input-group-text">ปี</span>
+                            </div>
+                        </div>
+                        <div class="d-flex gap-3 mt-4">
+                            <button type="submit" class="btn btn-success btn-lg flex-fill">
+                                <i class="bi bi-check-circle me-2"></i>บันทึก
+                            </button>
+                            <button type="reset" class="btn btn-danger btn-lg flex-fill">
+                                <i class="bi bi-x-circle me-2"></i>ล้างข้อมูล
+                            </button>
+                        </div>
+                    </form>
+                </div>
+                <div class="card-footer bg-light text-center py-3">
+                    <small class="text-muted">
+                        <i class="bi bi-shield-check me-1"></i>ข้อมูลของคุณจะถูกเก็บเป็นความลับ
+                    </small>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Info Cards -->
+    <div class="row mt-5">
+        <div class="col-md-4 mb-3">
+            <div class="card h-100 text-center p-4">
+                <div class="rounded-circle bg-primary bg-opacity-10 d-flex align-items-center justify-content-center mx-auto mb-3" style="width:80px;height:80px;">
+                    <i class="bi bi-shield-lock fs-1 text-primary"></i>
+                </div>
+                <h6 class="fw-bold">ปลอดภัย</h6>
+                <p class="small text-muted mb-0">ข้อมูลทั้งหมดถูกเข้ารหัสและป้องกันอย่างดี</p>
+            </div>
+        </div>
+        <div class="col-md-4 mb-3">
+            <div class="card h-100 text-center p-4">
+                <div class="rounded-circle bg-success bg-opacity-10 d-flex align-items-center justify-content-center mx-auto mb-3" style="width:80px;height:80px;">
+                    <i class="bi bi-lightning fs-1 text-success"></i>
+                </div>
+                <h6 class="fw-bold">รวดเร็ว</h6>
+                <p class="small text-muted mb-0">บันทึกข้อมูลได้อย่างรวดเร็วไม่ต้องรอนาน</p>
+            </div>
+        </div>
+        <div class="col-md-4 mb-3">
+            <div class="card h-100 text-center p-4">
+                <div class="rounded-circle bg-info bg-opacity-10 d-flex align-items-center justify-content-center mx-auto mb-3" style="width:80px;height:80px;">
+                    <i class="bi bi-check2-all fs-1 text-info"></i>
+                </div>
+                <h6 class="fw-bold">ถูกต้อง</h6>
+                <p class="small text-muted mb-0">ตรวจสอบความถูกต้องของข้อมูลก่อนบันทึก</p>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
